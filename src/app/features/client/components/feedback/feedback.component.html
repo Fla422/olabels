@@ -1,0 +1,94 @@
+<div class="feedback">
+  <div class="page-header">
+    <h1>Feedback & Messages</h1>
+    <p class="subtitle">Send comments or messages to your Project Manager</p>
+  </div>
+
+  <div class="feedback-layout">
+    <!-- Left Sidebar - PM Info -->
+    <div class="pm-sidebar">
+      <div class="pm-info card">
+        <div class="pm-avatar">PM</div>
+        <div class="pm-details">
+          <h3>{{ projectManager.name }}</h3>
+          <span class="status-badge online">● {{ projectManager.status }}</span>
+        </div>
+      </div>
+
+      <div class="response-time card">
+        <h4>Response Time</h4>
+        <p>{{ responseTime }}</p>
+      </div>
+
+      <div class="guidelines card">
+        <h4>Communication Guidelines</h4>
+        <p style="margin-bottom: 1rem;">You can:</p>
+        <ul>
+          <li *ngFor="let capability of capabilities">{{ capability }}</li>
+        </ul>
+      </div>
+
+      <div class="pm-availability card">
+        <h4>Project Manager</h4>
+        <div class="pm-contact">
+          <div class="contact-avatar">PM</div>
+          <div>
+            <div class="contact-name">{{ projectManager.name }}</div>
+            <div class="contact-status">{{ projectManager.availability }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Chat Area -->
+    <div class="chat-area card">
+      <div class="chat-header">
+        <div>
+          <h3>General Question</h3>
+        </div>
+        <select class="category-select" [(ngModel)]="selectedCategory">
+          <option value="general">General</option>
+          <option value="project">Project Status</option>
+          <option value="budget">Budget/Expenses</option>
+          <option value="technical">Technical Issue</option>
+          <option value="meeting">Schedule Meeting</option>
+        </select>
+      </div>
+
+      <div class="messages-container">
+        <div *ngFor="let message of messages" 
+             class="message"
+             [class.user-message]="message.sender === 'user'"
+             [class.pm-message]="message.sender === 'pm'">
+          <div class="message-avatar">
+            {{ message.sender === 'user' ? 'U' : 'PM' }}
+          </div>
+          <div class="message-content">
+            <div class="message-header">
+              <span class="message-sender">{{ message.senderName }}</span>
+              <span class="message-time">{{ message.timestamp }}</span>
+            </div>
+            <div class="message-text">{{ message.text }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="message-input">
+        <input 
+          type="text" 
+          placeholder="Type your message or feedback..."
+          [(ngModel)]="newMessage"
+          (keyup.enter)="sendMessage()"
+          class="input-field"
+        />
+        <button class="send-btn" (click)="sendMessage()">
+          <span>Send ➤</span>
+        </button>
+      </div>
+
+      <div class="input-hint">
+        Press Enter to send • Shift + Enter for new line
+      </div>
+    </div>
+  </div>
+</div>

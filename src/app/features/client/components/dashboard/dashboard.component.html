@@ -1,0 +1,57 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p class="subtitle">Overview of your projects and their progress</p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div *ngFor="let stat of stats" class="stat-card card">
+      <div class="stat-icon" [style.background-color]="getIconColor(stat.icon)">
+        {{ stat.icon }}
+      </div>
+      <div class="stat-content">
+        <h3>{{ stat.title }}</h3>
+        <div class="stat-value">
+          <span class="value">{{ stat.value }}</span>
+          <span *ngIf="stat.total" class="total">{{ stat.total }}</span>
+        </div>
+        <div *ngIf="stat.progress" class="progress-bar">
+          <div class="progress-fill" [style.width.%]="stat.progress"></div>
+        </div>
+        <p *ngIf="stat.subtitle" class="stat-subtitle">{{ stat.subtitle }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Your Projects Section -->
+  <div class="projects-section">
+    <h2>Your Projects</h2>
+    
+    <div *ngFor="let project of projects" class="project-card card">
+      <div class="project-header">
+        <div>
+          <h3>{{ project.name }}</h3>
+          <span class="badge" [ngClass]="getStatusClass(project.status)">
+            {{ project.status }}
+          </span>
+        </div>
+        <div class="project-meta">
+          <span>📅 Due: {{ project.dueDate }}</span>
+          <span>✓ {{ project.tasksCompleted }} of {{ project.totalTasks }} tasks</span>
+          <span>💰 {{ project.budget }} spent</span>
+        </div>
+      </div>
+      
+      <div class="project-progress">
+        <div class="progress-header">
+          <span>Overall Progress</span>
+          <span>{{ project.progress }}%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="project.progress"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

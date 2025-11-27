@@ -1,0 +1,123 @@
+<div class="expenses">
+  <div class="page-header">
+    <div>
+      <h1>Expenses</h1>
+      <p class="subtitle">View all verified receipts and budget tracking for your projects</p>
+    </div>
+  </div>
+
+  <div class="expenses">
+  <!-- ADD THIS ERROR DISPLAY -->
+  <div *ngIf="apiError" style="background: red; color: white; padding: 15px; margin: 10px; border-radius: 5px;">
+    ❌ API Error: {{ apiError }}
+  </div>
+  <div *ngIf="apiSuccess" style="background: green; color: white; padding: 15px; margin: 10px; border-radius: 5px;">
+    ✅ Connected to Laravel! Showing {{ transactions.length }} transactions
+  </div>
+  <!-- END ADD -->
+
+  <div class="page-header">
+    ...
+
+
+  <!-- Budget Overview Cards -->
+  <div class="budget-cards">
+    <div class="budget-card card">
+      <div class="card-icon" style="background-color: #bee3f8; color: #2c5282;">$</div>
+      <div class="card-content">
+        <h3>Total Budget</h3>
+        <div class="amount">${{ totalBudget.toLocaleString() }}</div>
+      </div>
+    </div>
+
+    <div class="budget-card card">
+      <div class="card-icon" style="background-color: #c6f6d5; color: #22543d;">$</div>
+      <div class="card-content">
+        <h3>Total Spent</h3>
+        <div class="amount">${{ totalSpent.toLocaleString() }}</div>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="spentPercentage"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="budget-card card">
+      <div class="card-icon" style="background-color: #c6f6d5; color: #22543d;">$</div>
+      <div class="card-content">
+        <h3>Remaining Budget</h3>
+        <div class="amount">${{ remainingBudget.toLocaleString() }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Budget Breakdown by Project -->
+  <div class="budget-breakdown card">
+    <h2>Budget Breakdown by Project</h2>
+    
+    <div class="project-budget">
+      <div class="project-budget-header">
+        <span class="project-name">{{ projectBudget.name }}</span>
+        <span class="budget-info">
+          ${{ projectBudget.remaining.toLocaleString() }} remaining
+        </span>
+      </div>
+      <div class="budget-details">
+        <span>${{ projectBudget.spent.toLocaleString() }} of ${{ projectBudget.total.toLocaleString() }} spent</span>
+        <span class="percentage">{{ projectSpentPercentage.toFixed(0) }}%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="projectSpentPercentage"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transaction History -->
+  <div class="transactions card">
+    <div class="transactions-header">
+      <h2>Transaction History</h2>
+      <button class="export-btn" (click)="exportTransactions()">
+        📥 Export
+      </button>
+    </div>
+
+    <div class="verification-notice">
+      ✓ All transactions are verified
+      <p>Every expense has been reviewed and approved with verified receipts attached</p>
+    </div>
+
+    <div class="transactions-table">
+      <div class="table-header">
+        <div class="col-date">Date</div>
+        <div class="col-description">Description</div>
+        <div class="col-project">Project</div>
+        <div class="col-category">Category</div>
+        <div class="col-amount">Amount</div>
+        <div class="col-status">Status</div>
+        <div class="col-action">Receipt</div>
+      </div>
+
+      <div *ngFor="let transaction of transactions" class="table-row">
+        <div class="col-date">{{ transaction.date }}</div>
+        <div class="col-description">{{ transaction.description }}</div>
+        <div class="col-project">{{ transaction.project }}</div>
+        <div class="col-category">
+          <span class="category-badge">{{ transaction.category }}</span>
+        </div>
+        <div class="col-amount">${{ transaction.amount.toLocaleString() }}</div>
+        <div class="col-status">
+          <span class="badge badge-success">
+            ✓ {{ transaction.status }}
+          </span>
+        </div>
+        <div class="col-action">
+          <button class="view-button" (click)="viewExpense(transaction)">View</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="transactions-footer">
+      <p>Showing {{ transactions.length }} transactions</p>
+      <p><strong>Total: ${{ totalSpent.toLocaleString() }}</strong></p>
+    </div>
+  </div>
+</div>

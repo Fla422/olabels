@@ -12,7 +12,7 @@ import { UserRole } from './core/enums/user-role.enum';
   styleUrls: ['./app.css'],
   imports: [
     CommonModule,
-    RouterOutlet, 
+    RouterOutlet,
     RouterLink,
     RouterLinkActive,
   ]
@@ -22,9 +22,9 @@ export class App implements OnInit, OnDestroy {
   showSidebar: boolean = false;
   userRole: UserRole | null = null;
   userName: string = '';
-  
+
   UserRole = UserRole;
-  
+
   private destroy$ = new Subject<void>();
 
   constructor(private router: Router) {
@@ -32,12 +32,13 @@ export class App implements OnInit, OnDestroy {
       filter(event => event instanceof NavigationEnd),
       takeUntil(this.destroy$)
     ).subscribe((event: NavigationEnd) => {
-      // Show sidebar for admin, pm, member, and shared routes
-      this.showSidebar = event.url.startsWith('/admin') || 
-                         event.url.startsWith('/pm') || 
+      // Show sidebar for admin, pm, member, client, and shared routes
+      this.showSidebar = event.url.startsWith('/admin') ||
+                         event.url.startsWith('/pm') ||
                          event.url.startsWith('/member') ||
+                         event.url.startsWith('/client') ||
                          event.url.startsWith('/shared');
-      
+
       // AUTO-DETECT ROLE FROM URL (for testing without login)
       if (event.url.startsWith('/admin')) {
         this.userRole = UserRole.ADMIN;
@@ -48,6 +49,9 @@ export class App implements OnInit, OnDestroy {
       } else if (event.url.startsWith('/member')) {
         this.userRole = UserRole.MEMBER;
         this.userName = 'Sarah Williams';
+      } else if (event.url.startsWith('/client')) {
+        this.userRole = UserRole.CLIENT;
+        this.userName = 'Client User';
       } else if (event.url.startsWith('/shared')) {
         // For shared routes, check if we have a stored role, otherwise default to member
         if (!this.userRole) {
@@ -67,9 +71,9 @@ export class App implements OnInit, OnDestroy {
         this.userRole = null;
         this.userName = '';
       }
-      
-      // Store current role when navigating to admin/pm/member
-      if (this.userRole && event.url.match(/^\/(admin|pm|member)/)) {
+
+      // Store current role when navigating to admin/pm/member/client
+      if (this.userRole && event.url.match(/^\/(admin|pm|member|client)/)) {
         localStorage.setItem('currentRole', this.userRole);
         localStorage.setItem('currentUserName', this.userName);
       }
@@ -88,6 +92,9 @@ export class App implements OnInit, OnDestroy {
     } else if (currentUrl.startsWith('/member')) {
       this.userRole = UserRole.MEMBER;
       this.userName = 'Sarah Williams';
+    } else if (currentUrl.startsWith('/client')) {
+      this.userRole = UserRole.CLIENT;
+      this.userName = 'Client User';
     } else if (currentUrl.startsWith('/shared')) {
       // Try to get stored role
       const storedRole = localStorage.getItem('currentRole');
@@ -101,7 +108,7 @@ export class App implements OnInit, OnDestroy {
         this.userName = 'Sarah Williams';
       }
     }
-    
+
     // Store initial role
     if (this.userRole) {
       localStorage.setItem('currentRole', this.userRole);

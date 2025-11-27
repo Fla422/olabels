@@ -5,11 +5,12 @@ import { LandingRoutingModule } from './landing-routing.module';
 
 @NgModule({
   declarations: [
-    HomeComponent
+    // Removed HomeComponent - it's standalone
   ],
   imports: [
     CommonModule,
-    LandingRoutingModule
+    LandingRoutingModule,
+    HomeComponent  // Import standalone component here
   ]
 })
 export class LandingModule { }

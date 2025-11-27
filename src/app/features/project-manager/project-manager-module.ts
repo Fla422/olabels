@@ -1,5 +1,4 @@
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { SharedModule } from '../../shared/shared-module';
@@ -12,18 +11,20 @@ import { ProjectManagerRoutingModule } from './project-manager-routing.module';
 
 @NgModule({
   declarations: [
-    PmDashboard,
-    ProjectManagementComponent,
-   ReceiptApprovalComponent,
-    TaskBoardComponent,
-    TeamMembersComponent
+    // Removed all standalone components
   ],
   imports: [
     CommonModule,
     ReactiveFormsModule,
     FormsModule,
     ProjectManagerRoutingModule,
-    SharedModule
+    SharedModule,
+    // Import all standalone components here
+    PmDashboard,
+    ProjectManagementComponent,
+    ReceiptApprovalComponent,
+    TaskBoardComponent,
+    TeamMembersComponent
   ]
 })
 export class ProjectManagerModule { }

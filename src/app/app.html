@@ -1,38 +1,38 @@
 <div class="app-container" [class.no-sidebar]="!showSidebar">
-  
+
   <!-- ==================== ADMIN SIDEBAR ==================== -->
   <aside class="sidebar" *ngIf="showSidebar && userRole === UserRole.ADMIN">
     <div class="logo">ADMIN</div>
     <nav class="nav-menu">
       <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-item">
-        <span class="icon">📊</span> Dashboard
+        Dashboard
       </a>
-      
+
       <div class="nav-group">
         <div class="nav-group-header" (click)="toggleUserManagement()">
-          <span class="icon">👥</span> User management
+          User management
           <span class="toggle-icon">{{ isUserManagementOpen ? '∧' : '∨' }}</span>
         </div>
-        
+
         <div class="nav-submenu" [class.open]="isUserManagementOpen">
           <a routerLink="/admin/permissions" routerLinkActive="active" class="nav-subitem">
-            <span class="icon">🛡️</span> Permissions
+            Permissions
           </a>
           <a routerLink="/admin/roles" routerLinkActive="active" class="nav-subitem">
-            <span class="icon">🎭</span> Roles
+            Roles
           </a>
           <a routerLink="/admin/users" routerLinkActive="active" class="nav-subitem">
-            <span class="icon">👤</span> Users
+            Users
           </a>
         </div>
       </div>
-      
+
       <a routerLink="/shared/change-password" routerLinkActive="active" class="nav-item">
-        <span class="icon">🔑</span> Change password
+        Change password
       </a>
-      
+
       <a href="#" class="nav-item" (click)="logout($event)">
-        <span class="icon">🚪</span> Logout
+        Logout
       </a>
     </nav>
   </aside>
@@ -41,31 +41,30 @@
   <aside class="sidebar" *ngIf="showSidebar && userRole === UserRole.PROJECT_MANAGER">
     <div class="logo">PM Dashboard</div>
     <div class="user-info">{{ userName }}</div>
-    
+
     <nav class="nav-menu">
       <a routerLink="/pm/dashboard" routerLinkActive="active" class="nav-item">
-        <span class="icon">🏠</span> Dashboard
+        Dashboard
       </a>
-      
+
       <a routerLink="/pm/projects" routerLinkActive="active" class="nav-item">
-        <span class="icon">📋</span> Project Management
+        Project Management
       </a>
-      
+
       <a routerLink="/pm/team" routerLinkActive="active" class="nav-item">
-        <span class="icon">👥</span> Team Members
+        Team Members
       </a>
-      
+
       <a routerLink="/pm/receipts" routerLinkActive="active" class="nav-item">
-        <span class="icon">📄</span> Receipt Approval
+        Receipt Approval
       </a>
-      
-      
+
       <a routerLink="/shared/change-password" routerLinkActive="active" class="nav-item">
-        <span class="icon">🔑</span> Change password
+        Change password
       </a>
-      
+
       <a href="#" class="nav-item" (click)="logout($event)">
-        <span class="icon">🚪</span> Logout
+        Logout
       </a>
     </nav>
   </aside>
@@ -74,31 +73,58 @@
   <aside class="sidebar" *ngIf="showSidebar && userRole === UserRole.MEMBER">
     <div class="logo">Member Dashboard</div>
     <div class="user-info">{{ userName }}</div>
-    
+
     <nav class="nav-menu">
       <a routerLink="/member/dashboard" routerLinkActive="active" class="nav-item">
-        <span class="icon">🏠</span> Dashboard
+        Dashboard
       </a>
-      
+
       <a routerLink="/member/projects" routerLinkActive="active" class="nav-item">
-        <span class="icon">📋</span> Project Management
+        Project Management
       </a>
-      
+
       <a routerLink="/member/team" routerLinkActive="active" class="nav-item">
-        <span class="icon">👥</span> Team Members
+        Team Members
       </a>
-      
+
       <a routerLink="/member/expenses" routerLinkActive="active" class="nav-item">
-        <span class="icon">💰</span> My Expenses
+        My Expenses
       </a>
-      
-      
+
       <a routerLink="/shared/change-password" routerLinkActive="active" class="nav-item">
-        <span class="icon">🔑</span> Change password
+        Change password
       </a>
-      
+
       <a href="#" class="nav-item" (click)="logout($event)">
-        <span class="icon">🚪</span> Logout
+        Logout
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ==================== CLIENT SIDEBAR ==================== -->
+  <aside class="sidebar" *ngIf="showSidebar && userRole === UserRole.CLIENT">
+    <div class="logo">Client Portal</div>
+    <div class="user-info">{{ userName }}</div>
+
+    <nav class="nav-menu">
+      <a routerLink="/client/dashboard" routerLinkActive="active" class="nav-item">
+        Dashboard
+      </a>
+
+      <a routerLink="/client/project-details" routerLinkActive="active" class="nav-item">
+        Project Details
+      </a>
+
+      <a routerLink="/client/expenses" routerLinkActive="active" class="nav-item">
+        Expenses
+      </a>
+
+      <a routerLink="/shared/change-password" routerLinkActive="active" class="nav-item">
+        Change password
+      </a>
+
+      <a href="#" class="nav-item" (click)="logout($event)">
+        Logout
       </a>
     </nav>
   </aside>

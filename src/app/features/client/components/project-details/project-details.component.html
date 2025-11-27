@@ -1,0 +1,118 @@
+<div class="project-details">
+  <div class="page-header">
+    <div>
+      <h1>{{ projectName }}</h1>
+      <p class="subtitle">{{ projectDescription }}</p>
+    </div>
+    <div class="header-meta">
+      <span>Overall Progress: <strong>{{ overallProgress }}%</strong></span>
+    </div>
+  </div>
+
+  <div class="project-info card">
+    <div class="info-item">
+      <span class="info-label">📅 Start:</span>
+      <span>{{ startDate }}</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">📅 End:</span>
+      <span>{{ endDate }}</span>
+    </div>
+    <div class="progress-bar" style="flex: 1; margin-left: 2rem;">
+      <div class="progress-fill" [style.width.%]="overallProgress"></div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button 
+      class="tab" 
+      [class.active]="activeTab === 'gantt'"
+      (click)="setActiveTab('gantt')">
+      Gantt Chart
+    </button>
+    <button 
+      class="tab" 
+      [class.active]="activeTab === 'milestones'"
+      (click)="setActiveTab('milestones')">
+      Milestones
+    </button>
+    <button 
+      class="tab" 
+      [class.active]="activeTab === 'tasks'"
+      (click)="setActiveTab('tasks')">
+      Task Updates
+    </button>
+  </div>
+
+  <!-- Gantt Chart Tab -->
+  <div *ngIf="activeTab === 'gantt'" class="tab-content card">
+    <h3>Project Timeline</h3>
+    <div class="timeline">
+      <div class="timeline-header">
+        <div class="timeline-label">Phase</div>
+        <div class="timeline-months">
+          <div *ngFor="let month of months" class="month">{{ month }}</div>
+        </div>
+      </div>
+      
+      <div *ngFor="let phase of timelinePhases" class="timeline-row">
+        <div class="timeline-label">
+          <div class="phase-name">{{ phase.name }}</div>
+          <div class="phase-team">{{ phase.team }}</div>
+        </div>
+        <div class="timeline-bar-container">
+          <div 
+            class="timeline-bar" 
+            [class.completed]="phase.status === 'completed'"
+            [class.in-progress]="phase.status === 'in-progress'"
+            [class.upcoming]="phase.status === 'upcoming'"
+            [style.left]="getPhaseStyle(phase).left"
+            [style.width]="getPhaseStyle(phase).width">
+            <span class="bar-label">{{ phase.progress }}%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Milestones Tab -->
+  <div *ngIf="activeTab === 'milestones'" class="tab-content">
+    <h3 style="margin-bottom: 1.5rem;">Project Milestones</h3>
+    <div class="milestones-list">
+      <div *ngFor="let milestone of milestones; let i = index" class="milestone-item">
+        <div class="milestone-icon" [class.completed]="milestone.status === 'completed'"
+             [class.in-progress]="milestone.status === 'in-progress'">
+          {{ getStatusIcon(milestone.status) }}
+        </div>
+        <div class="milestone-content">
+          <h4>{{ milestone.title }}</h4>
+          <p>{{ milestone.description }}</p>
+          <span class="milestone-date">{{ milestone.date }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Updates Tab -->
+  <div *ngIf="activeTab === 'tasks'" class="tab-content">
+    <h3 style="margin-bottom: 1.5rem;">Task Status Updates</h3>
+    <div *ngFor="let task of tasks" class="task-item card">
+      <div class="task-header">
+        <div>
+          <h4>{{ task.name }}</h4>
+          <p class="task-meta">Assigned to: {{ task.team }} • {{ task.dateRange }}</p>
+        </div>
+        <span class="badge" [ngClass]="getStatusClass(task.status)">
+          {{ task.status }}
+        </span>
+      </div>
+      <div class="task-progress">
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="task.progress"></div>
+        </div>
+        <span class="progress-text">{{ task.progress }}%</span>
+      </div>
+    </div>
+  </div>
+</div>

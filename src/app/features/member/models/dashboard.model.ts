@@ -11,6 +11,9 @@ export interface Deadline {
   task: string;
   dueDate: string;
   priority: 'High' | 'Medium' | 'Low';
+  // Added properties that template expects
+  projectName: string;
+  taskName: string;
 }
 
 export interface ProjectProgress {

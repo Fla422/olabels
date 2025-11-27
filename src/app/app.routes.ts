@@ -76,29 +76,47 @@ export const routes: Routes = [
     ]
   },
 
- // Member routes
-{
-  path: 'member',
-  children: [
-    {
-      path: 'dashboard',
-      loadComponent: () => import('./features/member/components/dashboard/dashboard.component').then(m => m.MemberDashboardComponent)
-    },
-    {
-      path: 'projects',
-      loadComponent: () => import('./features/member/components/project-management/project-management.component').then(m => m.ProjectManagementComponent)
-    },
-    {
-      path: 'team',
-      loadComponent: () => import('./features/member/components/team-member/team-member.component').then(m => m.TeamMembersComponent)
-    },
-    {
-      path: 'expenses',
-      loadComponent: () => import('./features/member/components/expenses/expenses.component').then(m => m.ExpensesComponent)
-    },
+  // Member routes
+  {
+    path: 'member',
+    children: [
+      {
+        path: 'dashboard',
+        loadComponent: () => import('./features/member/components/dashboard/dashboard.component').then(m => m.MemberDashboardComponent)
+      },
+      {
+        path: 'projects',
+        loadComponent: () => import('./features/member/components/project-management/project-management.component').then(m => m.ProjectManagementComponent)
+      },
+      {
+        path: 'team',
+        loadComponent: () => import('./features/member/components/team-member/team-member.component').then(m => m.TeamMembersComponent)
+      },
+      {
+        path: 'expenses',
+        loadComponent: () => import('./features/member/components/expenses/expenses.component').then(m => m.ExpensesComponent)
+      }
+    ]
+  },
 
-  ]
-},
+  // Client routes (Feedback removed)
+  {
+    path: 'client',
+    children: [
+      {
+        path: 'dashboard',
+        loadComponent: () => import('./features/client/components/dashboard/dashboard.component').then(m => m.DashboardComponent)
+      },
+      {
+        path: 'project-details',
+        loadComponent: () => import('./features/client/components/project-details/project-details.component').then(m => m.ProjectDetailsComponent)
+      },
+      {
+        path: 'expenses',
+        loadComponent: () => import('./features/client/components/expenses/expenses.component').then(m => m.ExpensesComponent)
+      }
+    ]
+  },
 
   // Shared routes
   {
